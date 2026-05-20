@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naomie Bique — Portfolio BTS SIO</title>
+
+  <!-- Typographie -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1120;
+      --bg-card: #111827;
+      --bg-card-soft: #1f2933;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.15);
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --border: rgba(148, 163, 184, 0.35);
+      --radius: 16px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.8);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Work Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 500px 350px at 10% 0%, rgba(34, 211, 238, 0.09), transparent),
+        radial-gradient(ellipse 400px 350px at 90% 10%, rgba(59, 130, 246, 0.08), transparent),
+        radial-gradient(ellipse 600px 350px at 50% 100%, rgba(248, 113, 113, 0.05), transparent);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Lien d'évitement */
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      padding: 8px 14px;
+      background: #f9fafb;
+      color: #111827;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus-visible {
+      left: 16px;
+      outline: 2px solid #22d3ee;
+      outline-offset: 3px;
+    }
+
+    /* Icônes */
+    .icon {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Header / nav */
+    header {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 8, 24, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    nav {
+      padding: 14px 0;
+    }
+
+    nav .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 0%, #22d3ee, #0ea5e9 45%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.9),
+        0 12px 30px rgba(15, 23, 42, 0.9);
+    }
+
+    .brand-mark span {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0b1120;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-dim);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #22d3ee, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: #f9fafb;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      width: 100%;
+    }
+
+    main {
+      padding-top: 80px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 72px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.25), transparent 55%);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a5f3fc;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22d3ee;
+      animation: ping 1.7s infinite;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.4); }
+      70% { transform: scale(1.4); box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+    }
+
+    .hero-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.4rem, 4vw, 3.3rem);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: #38bdf8;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle span {
+      color: #22d3ee;
+    }
+
+    .hero-text {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 28px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .hero-meta-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        background 0.2s,
+        color 0.2s,
+        box-shadow 0.2s,
+        transform 0.1s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #22d3ee, #38bdf8);
+      color: #0f172a;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.95);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.85);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: #22d3ee;
+      background: rgba(15, 23, 42, 1);
+    }
+
+    /* Carte de profil */
+    .hero-card {
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.08), transparent 55%),
+        #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      padding: 22px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 0%, #38bdf8, #0ea5e9 50%, #312e81 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7eb;
+      font-size: 1.7rem;
+      font-weight: 600;
+    }
+
+    .hero-card-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-card-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .hero-card-role {
+      font-size: 0.83rem;
+      color: var(--text-dim);
+    }
+
+    .hero-card-tag {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.6);
+      color: #a5f3fc;
+      background: rgba(15, 23, 42, 0.85);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-card-list {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hero-card-list > span {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hero-card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-dim);
+    }
+
+    .hero-card-value {
+      font-size: 0.86rem;
+    }
+
+    /* Sections génériques */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #a5f3fc;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      margin-bottom: 30px;
+    }
+
+    .section-intro {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    /* Cartes */
+    .card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.88);
+      padding: 22px 20px;
+      transition:
+        transform 0.16s,
+        border-color 0.16s,
+        background 0.16s,
+        box-shadow 0.16s;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.6);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.95);
+      background:
+        radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.06), transparent 55%),
+        #020617;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ci-web { background: rgba(34, 211, 238, 0.12); color: #22d3ee; }
+    .ci-code { background: rgba(168, 85, 247, 0.12); color: #a855f7; }
+    .ci-admin { background: rgba(251, 146, 60, 0.12); color: #fb923c; }
+    .ci-design { background: rgba(244, 114, 182, 0.12); color: #f472b6; }
+    .ci-site { background: rgba(52, 211, 153, 0.12); color: #34d399; }
+    .ci-folder { background: rgba(96, 165, 250, 0.12); color: #60a5fa; }
+    .ci-signal { background: rgba(251, 191, 36, 0.12); color: #fbbf24; }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      border-radius: 999px;
+      padding: 3px 9px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-dim);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, #22d3ee, #38bdf8, #f97373);
+      opacity: 0.8;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 24px;
+      padding-left: 14px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2px;
+      top: 4px;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 2px solid #22d3ee;
+      background: #020617;
+    }
+
+    .timeline-date {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #a5f3fc;
+      margin-bottom: 4px;
+    }
+
+    .timeline-role {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .timeline-org {
+      font-size: 0.86rem;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .timeline-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .timeline-desc li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 3px;
+    }
+
+    .timeline-desc li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--text-dim);
+    }
+
+    /* Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+      padding-bottom: 80px;
+    }
+
+    .contact p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 22px 0;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      text-align: center;
+      background: rgba(2, 6, 23, 0.96);
+      backdrop-filter: blur(12px);
+      margin-top: 30px;
+    }
+
+    /* Animations */
+    .fade {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.7s forwards;
+    }
+
+    .fade.d1 { animation-delay: 0.08s; }
+    .fade.d2 { animation-delay: 0.16s; }
+    .fade.d3 { animation-delay: 0.24s; }
+    .fade.d4 { animation-delay: 0.32s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 96px 0 64px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card-list {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<!-- Sprite d'icônes SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.04-.24-.3-.39-.65-.39-1.04 0-.93.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-5.17-4.5-9-10-9z"/></symbol>
+  <symbol id="i-mappin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></symbol>
+  <symbol id="i-palmtree" viewBox="0 0 24 24"><path d="M13 8c0-2.76-2.46-5-5.5-5-1.93 0-3.5 1.57-3.5 3.5S5.57 10 7.5 10H13"/><path d="M13 8c0-2.76 2.46-5 5.5-5 1.93 0 3.5 1.57 3.5 3.5S20.43 10 18.5 10H13"/><path d="M13 8v14"/><path d="M6 22h16"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h16z"/></symbol>
+  <symbol id="i-broadcast" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.4"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.4"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><circle cx="8" cy="18" r="4"/><circle cx="18" cy="18" r="4"/><path d="M12 18V2"/><path d="m12 2 5.1 1.7a1 1 0 0 1 .7 1V8"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></symbol>
+  <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+</svg>
+
+<a href="#contenu" class="skip-link">Aller au contenu principal</a>
+
+<header>
+  <div class="container">
+    <nav aria-label="Navigation principale">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="brand-mark"><span>NB</span></div>
+          <div class="brand-text">
+            <div class="brand-name">Naomie Bique</div>
+            <div class="brand-sub">BTS SIO — Alternance</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#competences">Compétences</a>
+          <a href="#projets">Projets</a>
+          <a href="#parcours">Parcours</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge fade">
+            <span class="hero-badge-dot"></span>
+            Recherche d’alternance — Rentrée 2026
+          </div>
+          <h1 class="hero-title fade d1">Naomie <span>Bique</span></h1>
+          <div class="hero-subtitle fade d2">
+            BTS SIO · <span>Support, Web & Numérique</span>
+          </div>
+          <p class="hero-text fade d3">
+            En reconversion vers l’informatique après un parcours universitaire en culture et numérique,
+            j’appuie déjà une mission Tourisme au Conseil Départemental de Guadeloupe.
+            Je souhaite rejoindre une DSI ou une équipe IT pour apprendre le métier sur le terrain.
+          </p>
+          <div class="hero-meta fade d3">
+            <span class="hero-meta-chip">
+              <svg class="icon icon-sm"><use href="#i-mappin"/></svg>
+              Guadeloupe — mobile sur l’archipel
+            </span>
+            <span class="hero-meta-chip">
+              <svg class="icon icon-sm"><use href="#i-car"/></svg>
+              Permis B
+            </span>
+          </div>
+          <div class="hero-actions fade d4">
+            <a href="mailto:naomie.bique@cg971.fr" class="btn btn-primary">
+              <svg class="icon icon-sm" style="stroke:#0f172a"><use href="#i-mail"/></svg>
+              Me contacter
+            </a>
+
+            <a href="CV_Naomie_Bique_Institutionnel-2.docx" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" download>
+              <svg class="icon icon-sm"><use href="#i-file"/></svg>
+              Télécharger mon CV
+            </a>
+
+            <a href="Lettre_Motivation_Naomie_Bique_BTS_SIO.docx" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" download>
+              <svg class="icon icon-sm"><use href="#i-file"/></svg>
+              Télécharger ma lettre
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card fade d2" aria-label="Carte de profil professionnelle">
+          <div class="hero-card-header">
+            <div class="hero-avatar" aria-hidden="true">N</div>
+            <div class="hero-card-main">
+              <div class="hero-card-name">Naomie Bique</div>
+              <div class="hero-card-role">Candidate alternance BTS SIO</div>
+            </div>
+            <div class="hero-card-tag">Rentrée 2026</div>
+          </div>
+          <div class="hero-card-list">
+            <span>
+              <span class="hero-card-label">Objectif</span>
+              <span class="hero-card-value">Support, web, outils numériques ou SISR/SLAM</span>
+            </span>
+            <span>
+              <span class="hero-card-label">Connaissance secteur</span>
+              <span class="hero-card-value">Collectivités, culture & tourisme</span>
+            </span>
+            <span>
+              <span class="hero-card-label">Forces</span>
+              <span class="hero-card-value">Rigueur, rédaction, organisation</span>
+            </span>
+            <span>
+              <span class="hero-card-label">Disponibilité</span>
+              <span class="hero-card-value">Rentrée 2026 · rythme selon BTS</span>
+            </span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="competences">
+    <div class="container">
+      <div class="section-label">Compétences</div>
+      <h2 class="section-title">Informatique & numérique</h2>
+      <p class="section-intro">
+        Je consolide mes bases en développement web et en programmation tout en mettant à profit mon expérience
+        en gestion documentaire, outils numériques et rédaction en collectivité territoriale.
+      </p>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon ci-web">
+              <svg><use href="#i-globe"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Développement web</div>
+              <div class="card-sub">Intégration & sites vitrines</div>
+            </div>
+          </div>
+          <p class="card-body">
+            Intégration de maquettes simples en HTML/CSS, mise en page responsive,
+            création de sites vitrines avec WordPress pour valoriser des projets culturels.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">WordPress</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon ci-code">
+              <svg><use href="#i-code"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Programmation</div>
+              <div class="card-sub">Logique & algorithmique</div>
+            </div>
+          </div>
+          <p class="card-body">
+            Bases en Python, compréhension de la logique algorithmique et des structures simples.
+            Objectif&nbsp;: monter progressivement vers le développement applicatif ou l’infrastructure.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Algorithmique</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon ci-admin">
+              <svg><use href="#i-clipboard"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Bureautique & gestion</div>
+              <div class="card-sub">Environnement institutionnel</div>
+            </div>
+          </div>
+          <p class="card-body">
+            Pack Office, rédaction de comptes-rendus, suivi de dossiers,
+            classement et organisation documentaire dans des services culturels et administratifs.
+          </p>
+          <div class="tags">
+            <span class="tag">Pack Office</span>
+            <span class="tag">Gestion doc.</span>
+            <span class="tag">Rédaction</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon ci-design">
+              <svg><use href="#i-palette"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Outils numériques</div>
+              <div class="card-sub">Communication & création</div>
+            </div>
+          </div>
+          <p class="card-body">
+            Création de visuels et supports numériques, mise à jour de contenus web
+            pour des missions institutionnelles et projets culturels.
+          </p>
+          <div class="tags">
+            <span class="tag">Canva</span>
+            <span class="tag">Figma (notions)</span>
+            <span class="tag">WordPress</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <div class="container">
+      <div class="section-label">Projets concrets</div>
+      <h2 class="section-title">Quelques réalisations</h2>
+      <p class="section-intro">
+        Chaque projet ci-dessous est relié à un contexte réel&nbsp;: collectivité, mission culturelle
+        ou expérience de terrain. Ils illustrent ma manière de travailler et les outils utilisés.
+      </p>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon ci-site">
+              <svg><use href="#i-palmtree"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Site “Patrimoine guadeloupéen”</div>
+              <div class="card-sub">Médiathèque & patrimoine</div>
+            </div>
+          </div>
+          <p class="card-body">
+            Conception d’un site vitrine pour valoriser le patrimoine culturel de la Guadeloupe
+            au sein d’un service de médiathèque&nbsp;: arborescence, intégration, mise en avant des contenus.
+            <br><strong>Résultat&nbsp;:</strong> un support clair pour présenter des ressources locales au public.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">WordPress</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon ci-folder">
+              <svg><use href="#i-folder"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Dématérialisation & dossiers RH</div>
+              <div class="card-sub">MANIOUKANI SA</div>
+            </div>
+          </div>
+          <p class="card-body">
+            Numérisation, organisation et classement de dossiers administratifs et RH,
+            mise en place d’une arborescence claire et de règles de nommage.
+            <br><strong>Résultat&nbsp;:</strong> accès plus rapide aux dossiers et meilleure traçabilité des archives.
+          </p>
+          <div class="tags">
+            <span class="tag">Gestion doc.</span>
+            <span class="tag">Numérisation</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon ci-signal">
+              <svg><use href="#i-broadcast"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Communication numérique institutionnelle</div>
+              <div class="card-sub">Mission Tourisme</div>
+            </div>
+          </div>
+          <p class="card-body">
+            Appui à la communication digitale de la Mission Tourisme&nbsp;: création de visuels,
+            textes courts pour le web, supports numériques pour valoriser les actions de la collectivité.
+            <br><strong>Résultat&nbsp;:</strong> contenus plus lisibles et mieux adaptés aux supports numériques.
+          </p>
+          <div class="tags">
+            <span class="tag">Canva</span>
+            <span class="tag">Rédaction web</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section id="parcours">
+    <div class="container">
+      <div class="section-label">Parcours</div>
+      <h2 class="section-title">Expériences & formation</h2>
+
+      <div class="grid" style="gap:32px;">
+        <div>
+          <h3 style="font-size:0.95rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--text-dim);margin-bottom:12px;">
+            Expériences professionnelles
+          </h3>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2025 — en cours</div>
+              <div class="timeline-role">Mission Tourisme & Développement territorial</div>
+              <div class="timeline-org">Conseil Départemental de Guadeloupe</div>
+              <ul class="timeline-desc">
+                <li>Suivi de dossiers institutionnels et projets de développement territorial.</li>
+                <li>Rédaction de documents administratifs et comptes-rendus.</li>
+                <li>Utilisation quotidienne d’outils numériques internes.</li>
+                <li>Appui à la communication numérique de la mission.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2024</div>
+              <div class="timeline-role">Service médiathèque & numérique</div>
+              <div class="timeline-org">Collectivité départementale</div>
+              <ul class="timeline-desc">
+                <li>Création d’un site vitrine dédié au patrimoine guadeloupéen.</li>
+                <li>Accueil du public et gestion administrative quotidienne.</li>
+                <li>Organisation documentaire de ressources patrimoniales.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2023</div>
+              <div class="timeline-role">Soutien scolaire & animation</div>
+              <div class="timeline-org">Mission auprès d’enfants</div>
+              <ul class="timeline-desc">
+                <li>Encadrement et animation éducative.</li>
+                <li>Accompagnement scolaire individualisé.</li>
+                <li>Travail en équipe pluridisciplinaire.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2022</div>
+              <div class="timeline-role">Gestion administrative & informatique</div>
+              <div class="timeline-org">MANIOUKANI SA</div>
+              <ul class="timeline-desc">
+                <li>Classement et organisation des données RH.</li>
+                <li>Numérisation de documents et gestion informatique des dossiers.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.95rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--text-dim);margin-bottom:12px;">
+            Formation
+          </h3>
+          <div class="grid" style="gap:14px;">
+            <article class="card">
+              <div class="card-title">BTS SIO — Services Informatiques aux Organisations</div>
+              <div class="card-sub" style="margin-bottom:6px;">À partir de 2026</div>
+              <p class="card-body">
+                En recherche d’alternance. Spécialisation envisagée&nbsp;: SISR (systèmes & réseaux)
+                ou SLAM (solutions logicielles). Objectif&nbsp;: consolider mes compétences techniques
+                en appui d’une équipe IT.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-title">Parcours universitaire — culture, rédaction & numérique</div>
+              <div class="card-sub" style="margin-bottom:6px;">Université des Antilles, Pôle Guadeloupe — 2021–2026</div>
+              <p class="card-body">
+                Approche pluridisciplinaire de la culture, du patrimoine et des outils numériques,
+                avec une forte dimension rédactionnelle et documentaire.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-title">Baccalauréat général</div>
+              <div class="card-sub" style="margin-bottom:6px;">Académie de Guadeloupe — 2021</div>
+            </article>
+          </div>
+
+          <h3 style="font-size:0.95rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--text-dim);margin:24px 0 10px;">
+            Certifications & centres d’intérêt
+          </h3>
+          <div class="pill-row" style="margin-bottom:12px;">
+            <div class="pill">
+              <svg style="color:#f87171"><use href="#i-heart"/></svg>
+              PSC1 — Prévention et Secours Civiques
+            </div>
+            <div class="pill">
+              <svg style="color:#60a5fa"><use href="#i-shield"/></svg>
+              JDC — Journée Défense et Citoyenneté
+            </div>
+            <div class="pill">
+              <svg style="color:#22d3ee"><use href="#i-laptop"/></svg>
+              Auto-formation développement web
+            </div>
+          </div>
+          <div class="pill-row">
+            <div class="pill">
+              <svg style="color:#22d3ee"><use href="#i-globe"/></svg>
+              Développement web & création numérique
+            </div>
+            <div class="pill">
+              <svg style="color:#fbbf24"><use href="#i-music"/></svg>
+              Patrimoine caribéen & Gwoka
+            </div>
+            <div class="pill">
+              <svg style="color:#f472b6"><use href="#i-pen"/></svg>
+              Création artistique
+            </div>
+            <div class="pill">
+              <svg style="color:#34d399"><use href="#i-dumbbell"/></svg>
+              Sport
+            </div>
+          </div>
+
+          <h3 style="font-size:0.95rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--text-dim);margin:24px 0 10px;">
+            Langues
+          </h3>
+          <div class="pill-row">
+            <div class="pill">
+              <svg style="color:#60a5fa"><use href="#i-languages"/></svg>
+              Français — langue maternelle
+            </div>
+            <div class="pill">
+              <svg style="color:#34d399"><use href="#i-palmtree"/></svg>
+              Créole guadeloupéen
+            </div>
+            <div class="pill">
+              <svg style="color:#f87171"><use href="#i-languages"/></svg>
+              Anglais — notions
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Travaillons ensemble</h2>
+      <p>
+        Je suis disponible pour une alternance BTS SIO à partir de la rentrée 2026,
+        de préférence en Guadeloupe au sein d’une DSI, d’un service informatique ou d’une équipe numérique.
+      </p>
+      <div class="contact-actions">
+        <a href="mailto:naomie.bique@cg971.fr" class="btn btn-primary">
+          <svg class="icon icon-sm" style="stroke:#0f172a"><use href="#i-mail"/></svg>
+          Envoyer un e-mail
+        </a>
+
+        <a href="CV_Naomie_Bique_Institutionnel-2.docx" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" download>
+          <svg class="icon icon-sm"><use href="#i-file"/></svg>
+          Télécharger mon CV
+        </a>
+
+        <a href="Lettre_Motivation_Naomie_Bique_BTS_SIO.docx" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" download>
+          <svg class="icon icon-sm"><use href="#i-file"/></svg>
+          Télécharger ma lettre
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Naomie Bique — Portfolio BTS SIO · Tous droits réservés
+  </div>
+</footer>
+
+<script>
+  // Animation des blocs au scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = "running";
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll(".fade").forEach(el => {
+    el.style.animationPlayState = "paused";
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
